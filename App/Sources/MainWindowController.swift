@@ -147,6 +147,8 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, WKNaviga
         bridge.install(in: configuration.userContentController)
         if let addressBlock { configuration.userContentController.add(addressBlock) }
         let webView = WKWebView(frame: .zero, configuration: configuration)
+        // A force-click preview would load a link's page inside the app; links open in the browser.
+        webView.allowsLinkPreview = false
         #if DEBUG
         if #available(macOS 13.3, *) {
             webView.isInspectable = true   // Safari ▸ Develop, debug builds only
