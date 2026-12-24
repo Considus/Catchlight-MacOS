@@ -12,7 +12,7 @@ The encryption design is shared with the iPhone app, and its derivation paramete
 
 ## Pull requests
 
-- No analytics, no telemetry, nothing transmitted off the device. Ever.
+- No analytics, no telemetry, nothing sent to us. Ever. The Mac app makes no network contact of its own, and it stays that way. Don't add any new way for data to leave the Mac, or send more by the ways it already does.
 - `kSecAttrSynchronizable: false` on every Keychain item, and that one isn't up for discussion.
 - No third-party dependencies without talking about it first.
 - Follow the code style that's already there.
