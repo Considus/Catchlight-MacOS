@@ -1,6 +1,6 @@
 # Security
 
-Catchlight for Mac is the desktop version of a zero-knowledge, end-to-end encrypted app. Takes are encrypted on the device with standard cryptography (AES-256-GCM, HKDF and HMAC-SHA-256, all through Apple CryptoKit), and the key comes from the user's Privacy phrase and never leaves the device. There's no backend and there are no analytics, so if the encryption fails, there's nothing else standing between someone's notes and whoever is looking. If you've found a way past it, I want to hear about it.
+Catchlight for Mac is the desktop version of a zero-knowledge, end-to-end encrypted app. Takes are encrypted on the device with standard cryptography (AES-256-GCM, HKDF and HMAC-SHA-256, all through Apple CryptoKit), and the key comes from the user's Privacy phrase and never leaves the device. There's no server of ours and there are no analytics, so if the encryption fails, there's nothing else standing between someone's notes and whoever is looking. If you've found a way past it, I want to hear about it.
 
 ## Reporting a vulnerability
 
