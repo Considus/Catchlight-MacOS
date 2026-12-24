@@ -337,114 +337,114 @@
         }
       }
     },
-    "Choose a folder in iCloud Drive, Dropbox or any cloud you use. Catchlight keeps only encrypted files there." : {
+    "Choose a folder in iCloud Drive, Dropbox or any cloud you use. Your Takes and Scripts are encrypted there. Anything you put in its Import folder isn't encrypted by Catchlight." : {
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vælg en mappe i iCloud Drive, Dropbox eller en anden cloud, du bruger. Catchlight gemmer kun krypterede filer der."
+            "value" : "Vælg en mappe i iCloud Drive, Dropbox eller en anden cloud, du bruger. Dine Takes og Scripts er krypteret der. Det, du lægger i dens Import-mappe, krypteres ikke af Catchlight."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wähle einen Ordner in iCloud Drive, Dropbox oder einer anderen Cloud, die du nutzt. Catchlight speichert dort nur verschlüsselte Dateien."
+            "value" : "Wähle einen Ordner in iCloud Drive, Dropbox oder einer anderen Cloud, die du nutzt. Deine Takes und Scripts sind dort verschlüsselt. Was du in den Import-Ordner darin legst, wird nicht von Catchlight verschlüsselt."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elige una carpeta en iCloud Drive, Dropbox o cualquier nube que uses. Catchlight solo guarda allí archivos cifrados."
+            "value" : "Elige una carpeta en iCloud Drive, Dropbox o cualquier nube que uses. Tus Takes y Scripts se guardan allí cifrados. Catchlight no cifra nada de lo que pongas en su carpeta Import."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Valitse kansio iCloud Drivesta, Dropboxista tai mistä tahansa käyttämästäsi pilvipalvelusta. Catchlight säilyttää siellä vain salattuja tiedostoja."
+            "value" : "Valitse kansio iCloud Drivesta, Dropboxista tai mistä tahansa käyttämästäsi pilvipalvelusta. Taket ja Scriptit on salattu siellä. Catchlight ei salaa mitään, mitä lisäät sen Import-kansioon."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choisissez un dossier dans iCloud Drive, Dropbox ou tout autre cloud que vous utilisez. Catchlight n’y conserve que des fichiers chiffrés."
+            "value" : "Choisissez un dossier dans iCloud Drive, Dropbox ou tout autre cloud que vous utilisez. Vos Takes et Scripts y sont chiffrés. Tout ce que vous placez dans son dossier Import n’est pas chiffré par Catchlight."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scegli una cartella in iCloud Drive, Dropbox o qualsiasi cloud che usi. Catchlight vi conserva solo file crittografati."
+            "value" : "Scegli una cartella in iCloud Drive, Dropbox o qualsiasi cloud che usi. Lì i tuoi Take e Script sono crittografati. Tutto ciò che metti nella sua cartella Import non viene crittografato da Catchlight."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud Drive、Dropbox、またはお使いのクラウドのフォルダを選択してください。Catchlightがそこに保存するのは暗号化されたファイルのみです。"
+            "value" : "iCloud Drive、Dropbox、またはお使いのクラウドのフォルダを選択してください。そこではTakeとScriptは暗号化されます。その中のImportフォルダに入れたものは、Catchlightによって暗号化されません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud Drive, Dropbox 또는 사용 중인 클라우드에서 폴더를 선택하세요. Catchlight는 그곳에 암호화된 파일만 보관합니다."
+            "value" : "iCloud Drive, Dropbox 또는 사용 중인 클라우드에서 폴더를 선택하세요. Take와 Script는 그곳에 암호화되어 저장됩니다. 그 안의 Import 폴더에 넣은 것은 Catchlight가 암호화하지 않습니다."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Velg en mappe i iCloud Drive, Dropbox eller en annen skytjeneste du bruker. Catchlight lagrer bare krypterte filer der."
+            "value" : "Velg en mappe i iCloud Drive, Dropbox eller en annen skytjeneste du bruker. Take-ene og Script-ene dine er kryptert der. Det du legger i Import-mappen der, blir ikke kryptert av Catchlight."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kies een map in iCloud Drive, Dropbox of een andere cloud die je gebruikt. Catchlight bewaart daar alleen versleutelde bestanden."
+            "value" : "Kies een map in iCloud Drive, Dropbox of een andere cloud die je gebruikt. Je Takes en Scripts zijn daar versleuteld. Wat je in de map Import daarin zet, wordt niet door Catchlight versleuteld."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wybierz folder w iCloud Drive, Dropbox lub dowolnej innej chmurze, z której korzystasz. Catchlight przechowuje tam tylko zaszyfrowane pliki."
+            "value" : "Wybierz folder w iCloud Drive, Dropbox lub dowolnej innej chmurze, z której korzystasz. Twoje Takes i Scripty są tam zaszyfrowane. Catchlight nie szyfruje tego, co umieścisz w jego folderze Import."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escolha uma pasta no iCloud Drive, no Dropbox ou em qualquer nuvem que você usa. O Catchlight guarda apenas arquivos criptografados nela."
+            "value" : "Escolha uma pasta no iCloud Drive, no Dropbox ou em qualquer nuvem que você usa. Seus Takes e Scripts ficam criptografados nela. O que você colocar na pasta Import dela não é criptografado pelo Catchlight."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escolha uma pasta no iCloud Drive, no Dropbox ou em qualquer nuvem que utilize. O Catchlight guarda lá apenas ficheiros encriptados."
+            "value" : "Escolha uma pasta no iCloud Drive, no Dropbox ou em qualquer nuvem que utilize. Os seus Takes e Scripts ficam lá encriptados. O que colocar na pasta Import que está lá dentro não é encriptado pelo Catchlight."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Välj en mapp i iCloud Drive, Dropbox eller någon annan molntjänst du använder. Catchlight sparar bara krypterade filer där."
+            "value" : "Välj en mapp i iCloud Drive, Dropbox eller någon annan molntjänst du använder. Dina Takes och Scripts är krypterade där. Det du lägger i mappen Import där krypteras inte av Catchlight."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "เลือกโฟลเดอร์ใน iCloud Drive, Dropbox หรือคลาวด์ใดก็ได้ที่คุณใช้ Catchlight จะเก็บเฉพาะไฟล์ที่เข้ารหัสไว้ที่นั่น"
+            "value" : "เลือกโฟลเดอร์ใน iCloud Drive, Dropbox หรือคลาวด์ใดก็ได้ที่คุณใช้ Take และ Script ของคุณจะถูกเข้ารหัสไว้ที่นั่น สิ่งที่คุณใส่ไว้ในโฟลเดอร์ Import ในนั้นจะไม่ถูกเข้ารหัสโดย Catchlight"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud Drive'da, Dropbox'ta veya kullandığınız herhangi bir bulutta bir klasör seçin. Catchlight orada yalnızca şifrelenmiş dosyalar saklar."
+            "value" : "iCloud Drive'da, Dropbox'ta veya kullandığınız herhangi bir bulutta bir klasör seçin. Take ve Script'leriniz orada şifrelidir. O klasörün Import klasörüne koyduğunuz hiçbir şey Catchlight tarafından şifrelenmez."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在 iCloud Drive、Dropbox 或你使用的任何云服务中选择一个文件夹。Catchlight 只会在其中存放加密文件。"
+            "value" : "在 iCloud Drive、Dropbox 或你使用的任何云服务中选择一个文件夹。你的 Take 和 Script 在其中是加密的。你放进其 Import 文件夹的内容不会由 Catchlight 加密。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在 iCloud Drive、Dropbox 或你使用的任何雲端服務中選擇資料夾。Catchlight 只會在其中存放加密檔案。"
+            "value" : "在 iCloud Drive、Dropbox 或你使用的任何雲端服務中選擇資料夾。你的 Take 和 Script 在其中會加密。你放進其 Import 資料夾的內容不會由 Catchlight 加密。"
           }
         }
       }

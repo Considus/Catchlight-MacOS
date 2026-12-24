@@ -77,7 +77,7 @@ final class SyncFolder {
         panel.canCreateDirectories = true
         panel.allowsMultipleSelection = false
         panel.prompt = String(localized: "Use This Folder")
-        panel.message = String(localized: "Choose a folder in iCloud Drive, Dropbox or any cloud you use. Catchlight keeps only encrypted files there.")
+        panel.message = String(localized: "Choose a folder in iCloud Drive, Dropbox or any cloud you use. Your Takes and Scripts are encrypted there. Anything you put in its Import folder isn't encrypted by Catchlight.")
         let finish: (NSApplication.ModalResponse) -> Void = { done($0 == .OK ? panel.url : nil) }
         if let window { panel.beginSheetModal(for: window, completionHandler: finish) } else { finish(panel.runModal()) }
     }
