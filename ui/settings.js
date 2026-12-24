@@ -152,7 +152,7 @@ function settingsPage() {
     link('import-file', 'file', t('Import from a file'), '', false),
     link('about', 'info', t('About'), t('Catchlight %@', shell.version())),
     link('start-over', 'restart', t('Start over'), '', false),
-  ], t("Erases every Take and Script here and creates a new Privacy phrase. Cloud copies become unreadable too. Export first, it's the only way back."))}
+  ], t("Erases every Take and Script here and creates a new Privacy phrase. Cloud copies of your Takes and Scripts become unreadable too. Export first, it's the only way back."))}
   ${group(t('Support'), [
     link('report', 'bug', t('Report an issue'), '', false),
     link('notices', 'list', t('Notice History')),
@@ -434,9 +434,9 @@ sheet.addEventListener('keydown', e => {
 // so a last screen says so and offers no way back (ResetCompleteView). Touch ID belongs
 // to the shell.
 function startOver() {
-  ask(t('Export your Takes and Scripts?'), t("Export them now. It's the only way to keep them. Erasing makes cloud copies unreadable."), [
+  ask(t('Export your Takes and Scripts?'), t("Export them now. It's the only way to keep them. Erasing makes cloud copies of your Takes and Scripts unreadable."), [
     [t('Export Takes and Scripts'), () => exportLibrary()],
-    [t('Erase. Already exported'), () => ask(t('Erase everything on this device?'), t("This deletes every Take and Script on this device and the Privacy phrase that unlocks them. Takes and Scripts in your cloud folder will be unreadable. This can't be undone."),
+    [t('Erase. Already exported'), () => ask(t('Erase everything on this device?'), t("This deletes every Take and Script on this device and the Privacy phrase that unlocks them. Takes and Scripts in your cloud folder will be unreadable. Files in the Import folder stay readable. This can't be undone."),
       [[t('Cancel'), null, 'cancel'], [t('Erase everything'), eraseEverything, 'danger']]), 'danger'],
     [t('Cancel'), null, 'cancel'],
   ]);
