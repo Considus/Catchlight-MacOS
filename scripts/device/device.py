@@ -14,6 +14,11 @@ shared checkout is never touched), quits the running app, swaps the new build in
 built. The previous copy is kept until the new one checks out, then deleted; on a
 failure it is put back.
 
+`install` refuses a commit that is not on origin/main. The line for Mark to paste into
+Terminal runs main's copy of this script, from any folder, against a fresh clone:
+
+    curl -fsSL https://raw.githubusercontent.com/Considus/Catchlight-MacOS/main/scripts/device/device.py | python3 -I - install --ref <full commit SHA>
+
 `logs` reads the diagnostics log from the app's sandbox container and writes it as
 the same readable text the iPhone app's Export produces. `--crashes` adds
 Catchlight's crash reports from ~/Library/Logs/DiagnosticReports.
@@ -23,6 +28,7 @@ hard deadline, and each leg prints its exit code.
 """
 
 import argparse
+import atexit
 import datetime as dt
 import fcntl
 import json
@@ -37,6 +43,7 @@ import time
 
 BUNDLE_ID = "com.considus.catchlight.mac"
 SCHEME = "Catchlight"
+REPO_URL = "https://github.com/Considus/Catchlight-MacOS.git"
 APP_DEST = os.path.expanduser("~/Applications/Catchlight.app")
 # CatchlightCore's DiagnosticsLog writes to Application Support inside the sandbox.
 DIAG_PATH = os.path.expanduser(
@@ -50,6 +57,7 @@ APPLE_EPOCH = dt.datetime(2001, 1, 1, tzinfo=dt.timezone.utc)
 # several minutes; quitting the app waits for it to save.
 BUILD_TIMEOUT = 1800
 GIT_TIMEOUT = 120
+CLONE_TIMEOUT = 600
 XCODEGEN_TIMEOUT = 120
 QUIT_TIMEOUT = 30
 
@@ -162,7 +170,27 @@ def check_against_installed(root, installed, sha, allow_downgrade=False):
                       "Ask Mark, then run again with --allow-downgrade.")
 
 
+def fresh_clone():
+    """A new clone from GitHub, deleted when the script ends.
+
+    A checkout on this Mac can hold settings or hooks that git would run. This one
+    can't. Pull request heads come too, so the installed build's commit is known even
+    when its branch was squash-merged and deleted.
+    """
+    os.makedirs(BUILD_ROOT, exist_ok=True)
+    folder = tempfile.mkdtemp(prefix="repo-", dir=BUILD_ROOT)
+    atexit.register(shutil.rmtree, folder, ignore_errors=True)
+    run(["git", "clone", "--quiet", "--no-checkout",
+         "--config", "remote.origin.fetch=+refs/pull/*/head:refs/remotes/pull/*", REPO_URL, folder],
+        CLONE_TIMEOUT, cwd=folder, label="git clone")
+    return folder
+
+
 def repo_root():
+    """The checkout this script is in, or a fresh clone when it was piped into python3."""
+    # Python names a piped script "<stdin>".
+    if globals().get("__file__", "<stdin>") == "<stdin>":
+        return fresh_clone()
     here = os.path.dirname(os.path.abspath(__file__))
     return run(["git", "-C", here, "rev-parse", "--show-toplevel"], GIT_TIMEOUT,
                label="git toplevel")[1].strip()
@@ -215,12 +243,30 @@ def cmd_install(args):
         lock.close()
 
 
+def check_on_main(root, sha, args):
+    """Refuse a commit that is not on GitHub's main, unless Mark has agreed to that build.
+
+    A build runs the commit's own build scripts inside Mark's login, so an unmerged
+    commit would run there before its review. The caller has just fetched origin.
+    """
+    # The full ref name, so a local branch or a tag called "origin/main" can't stand in for it.
+    on_main = run(["git", "-C", root, "merge-base", "--is-ancestor", sha, "refs/remotes/origin/main"],
+                  GIT_TIMEOUT, label="git on main", check=False)[0] == 0
+    if on_main:
+        return
+    if not args.not_on_main_approved:
+        raise Failure(f"{sha} is not on origin/main, so it has not been merged. Nothing was built. "
+                      "Ask Mark, then run again with --not-on-main-approved.")
+    print(f"[approved] {sha} is not on origin/main; Mark approved the install")
+
+
 def install_locked(args):
     root = repo_root()
     run(["git", "-C", root, "fetch", "--quiet", "origin"], GIT_TIMEOUT, label="git fetch")
     # ^{commit} so an annotated tag resolves to the commit the stamp script will see.
     sha = run(["git", "-C", root, "rev-parse", "--short", f"{args.ref}^{{commit}}"], GIT_TIMEOUT,
               label="git rev-parse")[1].strip()
+    check_on_main(root, sha, args)
     check_against_installed(root, bundle_build(args.dest), sha, args.allow_downgrade)
     print(f"building {args.ref} at {sha}")
 
@@ -370,6 +416,8 @@ def main(argv=None):
     sub.add_parser("status", parents=[common], help="which build is installed, against origin/main")
     p_install = sub.add_parser("install", parents=[common], help="clean-build a ref and install it")
     p_install.add_argument("--ref", default="origin/main", help="git ref to build (default origin/main)")
+    p_install.add_argument("--not-on-main-approved", action="store_true",
+                           help="install a commit that is not on origin/main (only once Mark has agreed)")
     p_install.add_argument("--allow-downgrade", action="store_true",
                            help="install a build older than the installed one (Mark has agreed)")
     p_install.add_argument("--launch", action="store_true", help="open the new build afterwards")
