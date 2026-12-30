@@ -88,6 +88,33 @@ final class DailiesLookTests: XCTestCase {
         XCTAssertTrue((r["dateText"] as? String)?.hasPrefix(weekday.string(from: Date())) == true, "\(r["dateText"] ?? "")")
     }
 
+    /// Paints the heading for a fixed day and English style, whatever today is, and measures it.
+    private let paintOn = """
+        const paintOn = (y, m, d, lang) => {
+          const Real = Date;
+          globalThis.Date = class extends Real { constructor(...a) { super(...(a.length ? a : [y, m - 1, d, 12])); } };
+          Object.defineProperty(navigator, 'language', { value: lang, configurable: true });
+          try { paintDailiesDate(); } finally { globalThis.Date = Real; delete navigator.language; }
+          const side = document.querySelector('#sidebar').getBoundingClientRect(), row = document.querySelector('#dailies-heading').parentElement;
+          const title = document.querySelector('#dailies-heading'), date = document.querySelector('#dailies-date'), rs = getComputedStyle(row);
+          const t = title.getBoundingClientRect(), x = date.getBoundingClientRect();
+          return { text: date.textContent, title: t.width, date: x.width, room: row.clientWidth - parseFloat(rs.paddingLeft) - parseFloat(rs.paddingRight),
+            sameLine: x.top < t.bottom, dateRight: side.right - x.right };
+        };
+        """
+
+    func testTheLongestEnglishDatesSitBesideTheHeading() throws {
+        let harness = page()
+        let r = try json(harness, paintOn + """
+            return { gb: paintOn(2026, 12, 30, 'en-GB'), us: paintOn(2026, 12, 30, 'en-US'),
+              gbSep: paintOn(2026, 9, 30, 'en-GB'), usSep: paintOn(2026, 9, 30, 'en-US') };
+            """)
+        for key in ["gb", "us", "gbSep", "usSep"] {
+            let d = try XCTUnwrap(r[key] as? [String: Any], key)
+            XCTAssertEqual(d["sameLine"] as? Bool, true, "\(d)")
+        }
+    }
+
     /// The date reads as the iPhone writes it: the day with its English ordinal, French 1er.
     func testTheDateTakesTheIPhonesOrdinals() throws {
         let harness = page()
