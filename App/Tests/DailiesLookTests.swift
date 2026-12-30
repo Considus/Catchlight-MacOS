@@ -64,16 +64,19 @@ final class DailiesLookTests: XCTestCase {
     }
 
     /// Dailies' heading sits on the left, in from the cards' edge by its share of the card's width,
-    /// with today's date on the right in the muted colour at 14.
+    /// with today's date on the right in the muted colour at 14. The layout is measured on a day
+    /// with a short date, so it does not depend on the day the test runs.
     func testTheDailiesHeadingIsOnTheLeftWithTodaysDate() throws {
         let harness = page()
-        let r = try json(harness, probe + """
+        let r = try json(harness, probe + paintOn + """
+            const today = document.querySelector('#dailies-date').textContent;
+            paintOn(2026, 5, 1, 'en-GB');
             const side = document.querySelector('#sidebar').getBoundingClientRect();
             const h = document.querySelector('#dailies-heading'), title = h.querySelector('.title') ?? h, date = document.querySelector('#dailies-date');
             const range = document.createRange(); range.selectNodeContents(title); const t = range.getBoundingClientRect();
             const d = date.getBoundingClientRect(), ds = getComputedStyle(date);
             return { width: side.width, titleLeft: t.left - side.left, titleText: title.textContent, dateRight: side.right - d.right,
-              dateText: date.textContent, dateSize: ds.fontSize, dateColour: ds.color, muted: role('muted'), align: getComputedStyle(h).textAlign,
+              dateText: today, dateSize: ds.fontSize, dateColour: ds.color, muted: role('muted'), align: getComputedStyle(h).textAlign,
               sameLine: Math.abs((t.top + t.bottom) / 2 - (d.top + d.bottom) / 2) < 20 };
             """)
         let width = try XCTUnwrap(r["width"] as? Double)
@@ -99,20 +102,29 @@ final class DailiesLookTests: XCTestCase {
           const title = document.querySelector('#dailies-heading'), date = document.querySelector('#dailies-date'), rs = getComputedStyle(row);
           const t = title.getBoundingClientRect(), x = date.getBoundingClientRect();
           return { text: date.textContent, title: t.width, date: x.width, room: row.clientWidth - parseFloat(rs.paddingLeft) - parseFloat(rs.paddingRight),
-            sameLine: x.top < t.bottom, dateRight: side.right - x.right };
+            sameLine: x.top < t.bottom, dateLeft: x.left - side.left, dateRight: side.right - x.right };
         };
         """
 
-    func testTheLongestEnglishDatesSitBesideTheHeading() throws {
+    /// A date too long to sit beside the title drops under it, on the left (DailiesHeading).
+    /// Whether one fits depends on the day, so each day here is fixed.
+    func testALongDateDropsUnderTheHeading() throws {
         let harness = page()
         let r = try json(harness, paintOn + """
-            return { gb: paintOn(2026, 12, 30, 'en-GB'), us: paintOn(2026, 12, 30, 'en-US'),
+            return { width: document.querySelector('#sidebar').getBoundingClientRect().width,
+              gb: paintOn(2026, 12, 30, 'en-GB'), us: paintOn(2026, 12, 30, 'en-US'),
               gbSep: paintOn(2026, 9, 30, 'en-GB'), usSep: paintOn(2026, 9, 30, 'en-US') };
             """)
         for key in ["gb", "us", "gbSep", "usSep"] {
             let d = try XCTUnwrap(r[key] as? [String: Any], key)
-            XCTAssertEqual(d["sameLine"] as? Bool, true, "\(d)")
+            let fits = (d["title"] as! Double) + 12 + (d["date"] as! Double) <= (d["room"] as! Double)
+            XCTAssertEqual(d["sameLine"] as? Bool, fits, "\(d)")
         }
+        let longest = try XCTUnwrap(r["usSep"] as? [String: Any])
+        let width = try XCTUnwrap(r["width"] as? Double)
+        XCTAssertEqual(longest["text"] as? String, "Wednesday, September 30th")
+        XCTAssertEqual(longest["sameLine"] as? Bool, false, "\(longest)")
+        XCTAssertEqual(longest["dateLeft"] as! Double, 17 + 5.16 / 220.16 * (width - 34), accuracy: 1.5)
     }
 
     /// The date reads as the iPhone writes it: the day with its English ordinal, French 1er.
